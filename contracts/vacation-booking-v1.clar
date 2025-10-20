@@ -71,12 +71,11 @@
 ;; @param start-block: Start block of the booking
 ;; @param end-block: End block of the booking
 ;; @param renter: The principal booking the property
-;; @returns (response bool uint)
 (define-private (book-dates (property-id uint) (start-block uint) (end-block uint) (renter principal))
   (begin
     (map-set property-calendar {property-id: property-id, block: start-block} renter)
     (map-set property-calendar {property-id: property-id, block: end-block} renter)
-    (ok true)
+    true
   )
 )
 
@@ -146,7 +145,7 @@
       is-checked-in: false
     })
     (var-set booking-counter booking-id)
-    (try! (book-dates property-id start-block end-block tx-sender))
+    (book-dates property-id start-block end-block tx-sender)
     (ok booking-id)
   )
 )
